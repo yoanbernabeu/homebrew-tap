@@ -7,7 +7,7 @@ cask "shooot" do
 
   url "https://github.com/yoanbernabeu/Shooot/releases/download/v#{version}/Shooot-#{version}.zip"
   name "Shooot"
-  desc "Screenshot tool for macOS: capture, annotate, redact, share"
+  desc "Screenshot tool: capture, annotate, redact, share"
   homepage "https://github.com/yoanbernabeu/Shooot"
 
   livecheck do
@@ -15,15 +15,15 @@ cask "shooot" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :tahoe"
+  depends_on macos: :tahoe
 
   app "Shooot.app"
 
   # No Apple notarization: remove the quarantine attribute set by Homebrew.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Shooot.app"],
-                   must_succeed: false
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/Shooot.app"],
+        must_succeed: false
   end
 
   uninstall quit: "app.shooot.Shooot"

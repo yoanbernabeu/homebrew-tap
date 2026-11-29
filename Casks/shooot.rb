@@ -2,8 +2,8 @@
 #   brew install yoanbernabeu/tap/shooot
 # version and sha256 are updated by scripts/release.sh.
 cask "shooot" do
-  version "0.2.1"
-  sha256 "3362cde43090c4c6a6b39517f7845c7ce231a8cc70c932cf2d7d1311b8b8b29d"
+  version "0.3.0"
+  sha256 "22b5155d5c65deb87c2dd803b10467ebee66c553c3b1b89e43f5f7aa9208dcc3"
 
   url "https://github.com/yoanbernabeu/Shooot/releases/download/v#{version}/Shooot-#{version}.zip"
   name "Shooot"
